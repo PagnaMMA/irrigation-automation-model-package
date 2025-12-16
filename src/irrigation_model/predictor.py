@@ -178,10 +178,8 @@ class IrrigationPredictor:
         print(f"\n ==> Predictions:")
         try:
             predicted, probability, recommendation = self.predict_irrigation(input_data)
-            print(f"\n Predicted Irrigation State: {predicted}")
+            # print(f"\n Predicted Irrigation State: {predicted}")
             print(f"\n Recommendation: {recommendation}")
-            bar = "█" * int(probability * 50)
-            print(f"\n Confidence:{bar} ==> {probability*100:.2f}%")
         except ValueError as e:
             print(f"Error in prediction: {e}")
 
