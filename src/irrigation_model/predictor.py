@@ -15,7 +15,7 @@ class IrrigationPredictor:
         current_dir = os.path.dirname(os.path.abspath(__file__))
         
         # Loadind of the model file(s)
-        model_path = os.path.join(current_dir, 'best_irrigation_model.pkl')
+        model_path = os.path.join(current_dir, 'LightGBM_irrigation_model.pkl')
         label_encoder_path = os.path.join(current_dir, 'label_encoders.pkl')
 
         try:
