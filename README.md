@@ -34,4 +34,5 @@ print(f"Predicted irrigation: {prediction}")
 ## Version History
 
 - 0.1.0: Initial release
+- 0.1.1: Fix requirements files and predictor class to install the package LGBM
 ```
