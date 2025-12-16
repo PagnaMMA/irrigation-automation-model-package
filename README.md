@@ -35,4 +35,8 @@ print(f"Predicted irrigation: {prediction}")
 
 - 0.1.0: Initial release
 - 0.1.1: Fix requirements files and predictor class to install the package LGBM
+- 0.1.2: 
+* Fix: Handle legacy label encoder format and add libgomp dependency
+* Updated predictor to support both new and legacy label encoder formats
+* Fixed KeyError by checking for 'le_soil'/'le_crop' keys and converting to new format
 ```

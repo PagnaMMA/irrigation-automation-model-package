@@ -26,7 +26,17 @@ class IrrigationPredictor:
         
         try:
             encoders_data = self._load_pickle_file(label_encoder_path)
-            self.label_encoder = encoders_data['label_encoders']
+            # Handle different pickle file structures
+            if 'label_encoders' in encoders_data:
+                self.label_encoder = encoders_data['label_encoders']
+            elif 'le_soil' in encoders_data and 'le_crop' in encoders_data:
+                # Convert from old format to new format
+                self.label_encoder = {
+                    'Soil': encoders_data['le_soil'],
+                    'Crop': encoders_data['le_crop']
+                }
+            else:
+                raise ValueError(f"Unknown label encoder format. Keys found: {list(encoders_data.keys())}")
         except FileNotFoundError:
             self.label_encoder = None
 
